@@ -1,0 +1,776 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products &mdash; BlueSky Siding &amp; Cladding Inc.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',Georgia,sans-serif;color:#1A2D42;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+:root{--navy:#0B1F3A;--sky:#2C7BE5;--skyL:#4F9EF8;--steel:#4A5D72;--cream:#F5F7FA;--muted:#6B7E92;}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--navy);z-index:9000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;}
+.ld-text{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#fff;opacity:0;animation:fadeIn .6s .2s ease forwards;}
+.ld-text span{color:var(--skyL);}
+.ld-track{width:200px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden;opacity:0;animation:fadeIn .6s .4s ease forwards;}
+.ld-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--sky),var(--skyL));animation:ldBar 1.6s .5s ease forwards;}
+@keyframes ldBar{to{width:100%;}}
+@keyframes fadeIn{to{opacity:1;}}
+#loader.out{animation:ldOut .7s ease forwards;}
+@keyframes ldOut{to{transform:translateY(-100%);opacity:0;}}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;width:100%;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(11,31,58,.08);box-shadow:0 1px 20px rgba(0,0,0,.06);z-index:500;transform:translateY(-100%);animation:navIn .6s 2.1s ease forwards;}
+@keyframes navIn{to{transform:translateY(0);}}
+.nav-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.85rem 2rem;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo img{height:52px;}
+.logo-name{font-weight:700;font-size:1.05rem;color:var(--navy);line-height:1.3;}
+.logo-name span{color:var(--sky);}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--steel);transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1.5px;background:var(--sky);transform:scaleX(0);transform-origin:right;transition:transform .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--sky);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left;}
+.nav-cta{background:var(--sky)!important;color:#fff!important;padding:.6rem 1.4rem;border-radius:6px;font-weight:600!important;}
+.nav-cta::after{display:none!important;}
+.nav-cta:hover{background:#1a6dd0!important;transform:translateY(-2px)!important;box-shadow:0 6px 20px rgba(44,123,229,.35)!important;}
+
+/* ── HERO ── */
+.hero{margin-top:80px;min-height:72vh;background:var(--navy);position:relative;overflow:hidden;display:flex;align-items:center;}
+.hero-mesh{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 70% at 65% 45%,rgba(44,123,229,.22) 0%,transparent 65%),radial-gradient(ellipse 50% 60% at 5% 85%,rgba(79,158,248,.12) 0%,transparent 55%);animation:meshShift 12s ease-in-out infinite alternate;}
+@keyframes meshShift{0%{filter:hue-rotate(0deg) brightness(1);}100%{filter:hue-rotate(15deg) brightness(1.08);}}
+.hero-grid{position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(44,123,229,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(44,123,229,.07) 1px,transparent 1px);background-size:60px 60px;animation:gridDrift 20s linear infinite;}
+@keyframes gridDrift{0%{background-position:0 0;}100%{background-position:60px 60px;}}
+.hero-rings{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:380px;height:380px;z-index:2;opacity:0;animation:ringsIn 1s 2.5s ease forwards;}
+@keyframes ringsIn{to{opacity:1;}}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(44,123,229,.18);}
+.ring-1{width:380px;height:380px;top:0;left:0;animation:rotRing 25s linear infinite;}
+.ring-2{width:280px;height:280px;top:50px;left:50px;border-color:rgba(79,158,248,.13);animation:rotRing 20s linear infinite reverse;}
+.ring-3{width:180px;height:180px;top:100px;left:100px;border-color:rgba(44,123,229,.1);animation:rotRing 15s linear infinite;}
+.ring-dot{position:absolute;width:10px;height:10px;background:var(--skyL);border-radius:50%;top:-5px;left:50%;box-shadow:0 0 20px rgba(79,158,248,.5);}
+@keyframes rotRing{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.hero-inner{position:relative;z-index:3;max-width:1320px;margin:0 auto;width:100%;padding:6rem 2rem 5rem;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--skyL);margin-bottom:1.2rem;opacity:0;transform:translateX(-30px);animation:sRight .7s 2.2s ease forwards;}
+.hero-eyebrow::before{content:'';width:28px;height:2px;background:var(--skyL);display:block;}
+@keyframes sRight{to{opacity:1;transform:translateX(0);}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,3.8rem);font-weight:700;color:#fff;line-height:1.12;margin-bottom:1.4rem;opacity:0;transform:translateY(40px);animation:sUp .8s 2.35s ease forwards;max-width:680px;}
+.hero h1 em{font-style:italic;color:var(--skyL);}
+@keyframes sUp{to{opacity:1;transform:translateY(0);}}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.85;max-width:520px;margin-bottom:2.5rem;opacity:0;transform:translateY(30px);animation:sUp .8s 2.5s ease forwards;}
+.hero-stats{display:flex;gap:2.5rem;opacity:0;animation:sUp .8s 2.65s ease forwards;}
+.h-stat h3{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--skyL);line-height:1;}
+.h-stat p{font-size:.78rem;font-weight:500;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-top:.3rem;}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s 3.2s ease forwards;}
+.scroll-hint span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+.scroll-mouse{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.25);border-radius:11px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;}
+.scroll-wheel{width:3px;height:8px;background:var(--skyL);border-radius:2px;animation:wheel 1.5s ease-in-out infinite;}
+@keyframes wheel{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(12px);opacity:0;}}
+
+/* ── MARQUEE ── */
+.marquee{background:var(--sky);padding:.9rem 0;overflow:hidden;}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:mroll 25s linear infinite;}
+@keyframes mroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.marquee-item{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.9);white-space:nowrap;display:flex;align-items:center;gap:1.5rem;}
+.mdot{width:5px;height:5px;background:rgba(255,255,255,.5);border-radius:50%;display:inline-block;}
+
+/* ══════════════════════════════════════════
+   NEW IMAGE-FIRST PRODUCT SECTION
+══════════════════════════════════════════ */
+.products-wrap{background:#0D1E33;padding:8rem 2rem;position:relative;overflow:hidden;}
+
+/* Subtle animated background texture */
+.products-wrap::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(44,123,229,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(44,123,229,.04) 1px,transparent 1px);
+  background-size:70px 70px;
+}
+.products-wrap::after{
+  content:'';position:absolute;
+  top:-200px;right:-200px;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(44,123,229,.12),transparent 65%);
+  border-radius:50%;animation:driftOrb 18s ease-in-out infinite alternate;
+}
+@keyframes driftOrb{0%{transform:translate(0,0);}100%{transform:translate(-80px,-60px) scale(1.2);}}
+
+.products-inner{max-width:1380px;margin:0 auto;position:relative;z-index:1;}
+
+/* Section header */
+.sec-hdr{margin-bottom:3.5rem;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;}
+
+.sec-label{font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--skyL);margin-bottom:.8rem;display:flex;align-items:center;gap:8px;}
+.sec-label::after{content:'';width:40px;height:1px;background:var(--skyL);opacity:.5;}
+.sec-heading{font-family:'Playfair Display',serif;font-size:clamp(2rem,3vw,3rem);font-weight:700;color:#fff;line-height:1.15;}
+.sec-heading em{font-style:italic;color:var(--skyL);}
+/* Override heading color on light backgrounds */
+.apps-wrap .sec-heading{color:var(--navy);}
+.apps-wrap .sec-heading em{color:var(--sky);}
+.apps-wrap .sec-label{color:var(--sky);}
+.apps-wrap .sec-label::after{background:var(--sky);}
+.sec-hdr p{font-size:1rem;color:rgba(255,255,255,.45);max-width:400px;line-height:1.8;align-self:flex-end;}
+
+/* Filter tabs */
+.filter-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:3rem;}
+.filter-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.05em;padding:.5rem 1.2rem;border-radius:50px;cursor:pointer;transition:all .25s;}
+.filter-btn:hover{background:rgba(44,123,229,.2);border-color:rgba(44,123,229,.4);color:#fff;}
+.filter-btn.active{background:var(--sky);border-color:var(--sky);color:#fff;}
+
+/* ── THE GRID ── */
+.p-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:auto;
+  gap:16px;
+}
+
+/* Featured spans */
+.p-card[data-feat="1"]{grid-column:span 2;grid-row:span 2;}
+.p-card[data-feat="2"]{grid-column:span 2;}
+
+/* Card base */
+.p-card{
+  position:relative;overflow:hidden;border-radius:14px;
+  cursor:pointer;
+  opacity:0;transform:translateY(36px);
+  transition:opacity .55s ease,transform .55s ease;
+  aspect-ratio:4/3;
+}
+.p-card[data-feat="1"]{aspect-ratio:auto;}
+.p-card.on{opacity:1;transform:translateY(0);}
+
+/* Image */
+.p-img{position:absolute;inset:0;z-index:1;}
+.p-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s cubic-bezier(.25,.46,.45,.94),filter .5s ease;
+  filter:brightness(.75) saturate(1.1);
+}
+.p-card:hover .p-img img{transform:scale(1.08);filter:brightness(.55) saturate(1.2);}
+
+/* Gradient overlay always present */
+.p-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 30%,rgba(5,15,30,.82) 100%);
+  transition:opacity .4s;
+  z-index:2;
+}
+
+/* Badge */
+.p-badge{
+  position:absolute;top:14px;left:14px;z-index:10;
+  background:var(--sky);color:#fff;
+  font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.28rem .85rem;border-radius:50px;
+  box-shadow:0 4px 12px rgba(44,123,229,.4);
+}
+
+/* Bottom info — always visible */
+.p-info{
+  position:absolute;bottom:0;left:0;right:0;z-index:10;
+  padding:1.4rem 1.6rem 1.6rem;
+}
+.p-card[data-feat="1"] .p-info{padding:2rem 2.2rem 2.2rem;}
+
+.p-info-top{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;}
+
+
+.p-cat{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--skyL);margin-bottom:.4rem;}
+.p-info h3{
+  font-family:'Playfair Display',serif;
+  font-size:1.05rem;font-weight:700;color:#fff;
+  line-height:1.25;
+  transition:color .3s;
+}
+.p-card[data-feat="1"] .p-info h3{font-size:1.5rem;}
+
+/* Tags */
+.p-tags{
+  display:flex;flex-wrap:wrap;gap:.35rem;
+  margin-top:.7rem;
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease, opacity .3s ease,margin .3s;
+  opacity:0;
+}
+.p-card:hover .p-tags{max-height:60px;opacity:1;margin-top:.7rem;}
+.p-tags span{
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);
+  backdrop-filter:blur(6px);
+  font-size:.68rem;font-weight:500;padding:.2rem .65rem;border-radius:50px;
+  border:1px solid rgba(255,255,255,.15);
+}
+
+/* Quote button — slides in on hover */
+.p-quote-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--sky);color:#fff;
+  border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:.65rem 1.3rem;border-radius:8px;
+  white-space:nowrap;flex-shrink:0;
+  transform:translateY(12px) scale(.95);opacity:0;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s,background .2s,box-shadow .2s;
+  text-decoration:none;
+}
+.p-quote-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s;}
+.p-quote-btn svg line, .p-quote-btn svg polyline{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.p-card:hover .p-quote-btn{transform:translateY(0) scale(1);opacity:1;}
+.p-quote-btn:hover{background:#1a6dd0;box-shadow:0 8px 24px rgba(44,123,229,.5);}
+.p-quote-btn:hover svg{transform:translateX(3px);}
+
+/* Description — only on featured */
+.p-desc{
+  font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.7;
+  margin-top:.7rem;
+  max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .4s ease,opacity .3s ease;
+}
+.p-card[data-feat="1"] .p-desc{display:block;}
+.p-card[data-feat="1"]:hover .p-desc{max-height:80px;opacity:1;}
+
+/* ── STATS BAND ── */
+.stats-band{background:var(--navy);padding:5rem 2rem;position:relative;overflow:hidden;}
+.stats-band::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(44,123,229,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(44,123,229,.06) 1px,transparent 1px);background-size:55px 55px;}
+.stats-band::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 80% 40%,rgba(44,123,229,.14) 0%,transparent 60%);}
+.stats-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative;z-index:2;}
+.s-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:2rem 1.5rem;text-align:center;transition:background-color .3s,border-color .3s,transform .3s;}
+.s-item:hover{background:rgba(44,123,229,.12);border-color:rgba(44,123,229,.25);transform:translateY(-5px);}
+.s-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:var(--skyL);line-height:1;margin-bottom:.4rem;}
+.s-lbl{font-size:.82rem;color:rgba(255,255,255,.5);font-weight:500;text-transform:uppercase;letter-spacing:.08em;}
+
+/* ── APPLICATIONS ── */
+.apps-wrap{background:#fff;padding:8rem 2rem;}
+.apps-inner{max-width:1320px;margin:0 auto;}
+.apps-hdr{margin-bottom:4rem;}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+.app-card{background:var(--navy);border-radius:16px;padding:2rem 1.5rem;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06);transition:transform .3s,border-color .3s,box-shadow .3s;}
+.app-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(44,123,229,.2),transparent 70%);}
+.app-card:hover{transform:translateY(-6px);border-color:rgba(44,123,229,.3);box-shadow:0 20px 50px rgba(44,123,229,.15);}
+.app-ico{width:52px;height:52px;background:rgba(44,123,229,.2);border-radius:13px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+.app-card:hover .app-ico{transform:scale(1.12) rotate(-5deg);}
+.app-ico svg{width:24px;height:24px;stroke:var(--skyL);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.app-card h4{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.35rem;position:relative;}
+.app-card p{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.65;position:relative;}
+
+/* ── CTA ── */
+.cta-section{background:linear-gradient(135deg,#1056bb 0%,var(--sky) 60%,#38b6ff 100%);padding:7rem 2rem;text-align:center;position:relative;overflow:hidden;}
+.cta-section::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,transparent,transparent 28px,rgba(255,255,255,.04) 28px,rgba(255,255,255,.04) 29px);}
+.corb{position:absolute;border-radius:50%;background:rgba(255,255,255,.06);animation:orbF linear infinite;}
+.corb:nth-child(1){width:320px;height:320px;top:-80px;left:-80px;animation-duration:18s;}
+.corb:nth-child(2){width:220px;height:220px;bottom:-60px;right:-50px;animation-duration:14s;}
+.corb:nth-child(3){width:160px;height:160px;top:40%;right:12%;animation-duration:22s;}
+@keyframes orbF{0%,100%{transform:translateY(0) rotate(0deg);}33%{transform:translateY(-30px) rotate(120deg);}66%{transform:translateY(20px) rotate(240deg);}}
+.cta-inner{position:relative;z-index:2;max-width:720px;margin:0 auto;}
+.cta-inner h2{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:700;color:#fff;margin-bottom:1.2rem;line-height:1.15;}
+.cta-inner p{font-size:1.05rem;color:rgba(255,255,255,.8);line-height:1.8;margin-bottom:2.8rem;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-solid{display:inline-block;background:#fff;color:var(--sky);padding:.95rem 2.4rem;border-radius:8px;font-weight:700;font-size:.95rem;text-decoration:none;box-shadow:0 6px 30px rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s;}
+.btn-solid:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 40px rgba(0,0,0,.3);}
+.btn-outline{display:inline-block;background:transparent;color:#fff;padding:.95rem 2.4rem;border-radius:8px;font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid rgba(255,255,255,.5);transition:border-color .2s,background-color .2s,transform .2s;}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1);transform:translateY(-3px);}
+
+/* ── FOOTER ── */
+.footer{background:var(--cream);border-top:1px solid rgba(0,0,0,.06);padding:4.5rem 2rem 2rem;}
+.footer-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.flogo{display:flex;align-items:center;gap:10px;margin-bottom:1rem;}
+.flogo img{height:50px;}
+.flogo-name{font-weight:700;font-size:.95rem;color:var(--navy);}
+.flogo-name span{color:var(--sky);}
+.fdesc{font-size:.9rem;color:var(--muted);line-height:1.8;}
+.footer h4{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin-bottom:1.4rem;}
+.footer ul{list-style:none;}
+.footer ul li{margin-bottom:.75rem;}
+.footer ul a{font-size:.9rem;color:var(--muted);text-decoration:none;transition:color .2s,padding-left .2s;}
+.footer ul a:hover{color:var(--sky);padding-left:4px;}
+.fcopy{border-top:1px solid rgba(0,0,0,.08);padding-top:1.5rem;font-size:.85rem;color:var(--muted);text-align:center;}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease;}
+.rv.l{transform:translateX(-40px);}
+.rv.sc{transform:scale(.92);}
+.rv.on{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1200px){
+  .p-grid{grid-template-columns:repeat(3,1fr);}
+  .p-card[data-feat="1"]{grid-column:span 2;}
+  .p-card[data-feat="2"]{grid-column:span 2;}
+}
+@media(max-width:900px){
+  .p-grid{grid-template-columns:repeat(2,1fr);}
+  .p-card[data-feat="1"],.p-card[data-feat="2"]{grid-column:span 2;}
+  .app-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .hero-rings{display:none;}
+}
+@media(max-width:600px){
+  .nav-links{display:none;}
+  .p-grid{grid-template-columns:1fr;}
+  .p-card[data-feat="1"],.p-card[data-feat="2"]{grid-column:span 1;}
+  .p-card{aspect-ratio:4/3!important;}
+  .app-grid{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .sec-hdr{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="ld-text">Blue Sky <span>Siding</span></div>
+  <div class="ld-track"><div class="ld-bar"></div></div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="images/logo.jpg" alt="BlueSky Siding">
+      <span class="logo-name">Blue Sky Siding <span>&amp; Cladding Inc.</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="quote.html" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO (unchanged) -->
+<section class="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-rings">
+    <div class="ring ring-1"><div class="ring-dot"></div></div>
+    <div class="ring ring-2"><div class="ring-dot"></div></div>
+    <div class="ring ring-3"><div class="ring-dot"></div></div>
+  </div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Toronto &amp; GTA</p>
+    <h1>Modern Cladding Products<br>&amp; <em>Services.</em></h1>
+    <p class="hero-desc">We design, supply, and install a wide range of high-quality siding and cladding products from aluminum composite panels to custom copper work.</p>
+    <div class="hero-stats">
+      <div class="h-stat"><h3>8+</h3><p>Product Lines</p></div>
+      <div class="h-stat"><h3>100+</h3><p>Projects Done</p></div>
+      <div class="h-stat"><h3>4+</h3><p>Years Experience</p></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-mouse"><div class="scroll-wheel"></div></div></div>
+</section>
+
+<!-- MARQUEE (unchanged) -->
+<div class="marquee"><div class="marquee-track"><div class="marquee-item">Metal Siding <span class="mdot"></span></div><div class="marquee-item">Metal Cladding <span class="mdot"></span></div><div class="marquee-item">ACM Panels <span class="mdot"></span></div><div class="marquee-item">Counter Coping &amp; Flashing <span class="mdot"></span></div><div class="marquee-item">Flat Metal Roof <span class="mdot"></span></div><div class="marquee-item">Custom Copper Work <span class="mdot"></span></div><div class="marquee-item">Eavestrough &amp; Downspout <span class="mdot"></span></div><div class="marquee-item">Soffit &amp; Fascia <span class="mdot"></span></div><div class="marquee-item">Metal Siding <span class="mdot"></span></div><div class="marquee-item">Metal Cladding <span class="mdot"></span></div><div class="marquee-item">ACM Panels <span class="mdot"></span></div><div class="marquee-item">Counter Coping &amp; Flashing <span class="mdot"></span></div><div class="marquee-item">Flat Metal Roof <span class="mdot"></span></div><div class="marquee-item">Custom Copper Work <span class="mdot"></span></div><div class="marquee-item">Eavestrough &amp; Downspout <span class="mdot"></span></div><div class="marquee-item">Soffit &amp; Fascia <span class="mdot"></span></div></div></div>
+
+<!-- ════════════════════════════════════
+     NEW IMAGE-FIRST PRODUCT SECTION
+════════════════════════════════════ -->
+<section class="products-wrap">
+  <div class="products-inner">
+
+    <!-- Header -->
+    <div class="sec-hdr rv l">
+      <div class="sec-hdr-left">
+        <p class="sec-label">Our Products</p>
+        <h2 class="sec-heading">Top Modern Exterior<br><em>Siding &amp; Cladding.</em></h2>
+      </div>
+      <p>Premium materials designed for Toronto's climate quality, durability, and aesthetics in every product line.</p>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-row rv">
+      <button class="filter-btn active" data-filter="all">All Products</button>
+      <button class="filter-btn" data-filter="siding">Siding</button>
+      <button class="filter-btn" data-filter="roofing">Roofing</button>
+      <button class="filter-btn" data-filter="trim">Trim &amp; Details</button>
+      <button class="filter-btn" data-filter="specialty">Specialty</button>
+    </div>
+
+    <!-- IMAGE-FIRST GRID -->
+    <div class="p-grid">
+
+      <!-- 1. Metal Siding — FEATURED large card -->
+      <div class="p-card" data-feat="1" data-category="siding">
+        <div class="p-img">
+          <img src="images/metal-siding.jpg" alt="Metal Siding">
+        </div>
+        <span class="p-badge">Popular</span>
+        <div class="p-info">
+          <div class="p-info-top">
+            <div class="p-title-block">
+              <p class="p-cat">Siding</p>
+              <h3>Metal Siding</h3>
+              <div class="p-desc">Durable and versatile metal siding systems for modern residential and commercial exteriors. Built to handle Toronto winters.</div>
+              <div class="p-tags">
+                <span>Steel &amp; Aluminum</span>
+                <span>Weather-Resistant</span>
+                <span>Low Maintenance</span>
+              </div>
+            </div>
+            <a href="quote.html" class="p-quote-btn">
+              Get a Quote
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Metal Cladding -->
+      <div class="p-card" data-category="siding">
+        <div class="p-img">
+          <img src="images/metal-cladding.jpg" alt="Metal Cladding">
+        </div>
+        <span class="p-badge">Premium</span>
+        <div class="p-info">
+          <div class="p-info-top">
+            <div class="p-title-block">
+              <p class="p-cat">Cladding</p>
+              <h3>Metal Cladding</h3>
+              <div class="p-tags">
+                <span>Cassette Panels</span>
+                <span>Corrugated</span>
+                <span>Custom Profiles</span>
+              </div>
+            </div>
+            <a href="quote.html" class="p-quote-btn">
+              Quote
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ACM Panels — wide card -->
+      <div class="p-card" data-feat="2" data-category="siding">
+        <div class="p-img">
+          <img src="/images/acm-panels.jpg" alt="ACM Panels">
+        </div>
+        <span class="p-badge">Best Seller</span>
+        <div class="p-info">
+          <div class="p-info-top">
+            <div class="p-title-block">
+              <p class="p-cat">Panels</p>
+              <h3>ACM Panels</h3>
+              <div class="p-tags">
+                <span>Lightweight</span>
+                <span>Multiple Finishes</span>
+                <span>Fire-Rated</span>
+              </div>
+            </div>
+            <a href="quote.html" class="p-quote-btn">
+              Get a Quote
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Counter Coping -->
+      <div class="p-card" data-category="trim">
+        <div class="p-img">
+          <img src="images/counter-coping.jpg" alt="Counter Coping and Flashing">
+        </div>
+        <div class="p-info">
+          <div class="p-info-top">
+            <div class="p-title-block">
+              <p class="p-cat">Trim</p>
+              <h3>Counter Coping &amp; Flashing</h3>
+              <div class="p-tags">
+                <span>Waterproofing</span>
+                <span>Custom-Fit</span>
+              </div>
+            </div>
+            <a href="quote.html" class="p-quote-btn">
+              Quote
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Flat Metal Roof -->
+      <div class="p-card" data-category="roofing">
+        <div class="p-img">
+          <img src="images/flat-roof.jpg" alt="Flat Metal Roof">
+        </div>
+        <div class="p-info">
+          <div class="p-info-top">
+            <div class="p-title-block">
+              <p class="p-cat">Roofing</p>
+              <h3>Flat Metal Roof</h3>
+              <div class="p-tags">
+                <span>Standing Seam</span>
+                <span>Leak-Proof</span>
+              </div>
+            </div>
+            <a href="quote.html" class="p-quote-btn">
+              Quote
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Custom Copper Work -->
+      <div class="p-card" data-category="specialty">
+        <div class="p-img">
+          <img src="images/copper-work.jpg" alt="Custom Copper Work">
+        </div>
+        <span class="p-badge">Specialty</span>
+        <div class="p-info">
+          <div class="p-info-top">
+            <div class="p-title-block">
+              <p class="p-cat">Specialty</p>
+              <h3>Custom Copper Work</h3>
+              <div class="p-tags">
+                <span>Handcrafted</span>
+                <span>Architectural</span>
+              </div>
+            </div>
+            <a href="quote.html" class="p-quote-btn">
+              Quote
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Eavestrough -->
+      <div class="p-card" data-category="trim">
+        <div class="p-img">
+          <img src="images/eavestrough.jpg" alt="Eavestrough and Downspout">
+        </div>
+        <div class="p-info">
+          <div class="p-info-top">
+            <div class="p-title-block">
+              <p class="p-cat">Drainage</p>
+              <h3>Eavestrough &amp; Downspout</h3>
+              <div class="p-tags">
+                <span>Seamless Gutters</span>
+                <span>Custom Sizes</span>
+              </div>
+            </div>
+            <a href="quote.html" class="p-quote-btn">
+              Quote
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Soffit & Fascia -->
+      <div class="p-card" data-category="trim">
+        <div class="p-img">
+          <img src="images/soffit-fascia.jpg" alt="Soffit and Fascia">
+        </div>
+        <div class="p-info">
+          <div class="p-info-top">
+            <div class="p-title-block">
+              <p class="p-cat">Trim</p>
+              <h3>Soffit &amp; Fascia</h3>
+              <div class="p-tags">
+                <span>Ventilated</span>
+                <span>Color Matched</span>
+              </div>
+            </div>
+            <a href="quote.html" class="p-quote-btn">
+              Quote
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /p-grid -->
+  </div>
+</section>
+
+<!-- STATS BAND (unchanged) -->
+<section class="stats-band">
+  <div class="stats-inner rv">
+    <div class="s-item"><div class="s-num">8+</div><div class="s-lbl">Product Lines</div></div>
+    <div class="s-item"><div class="s-num">100%</div><div class="s-lbl">Custom Solutions</div></div>
+    <div class="s-item"><div class="s-num">50+</div><div class="s-lbl">Colour Options</div></div>
+    <div class="s-item"><div class="s-num">24h</div><div class="s-lbl">Fast Quotes</div></div>
+  </div>
+</section>
+
+<!-- APPLICATIONS (unchanged) -->
+<section class="apps-wrap">
+  <div class="apps-inner">
+    <div class="apps-hdr rv l">
+      <p class="sec-label">Applications</p>
+      <h2 class="sec-heading">Suitable for every<br><em>building type.</em></h2>
+    </div>
+    <div class="app-grid">
+      <div class="app-card rv d1"><div class="app-ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h4>Residential</h4><p>Custom homes, townhouses, and multi-family</p></div>
+      <div class="app-card rv d2"><div class="app-ico"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg></div><h4>Commercial</h4><p>Office buildings, retail spaces, restaurants</p></div>
+      <div class="app-card rv d3"><div class="app-ico"><svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><rect x="9" y="12" width="6" height="8"/></svg></div><h4>Industrial</h4><p>Warehouses, manufacturing facilities</p></div>
+      <div class="app-card rv"><div class="app-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h4>Institutional</h4><p>Schools, hospitals, government buildings</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA (unchanged) -->
+<section class="cta-section">
+  <div class="corb"></div><div class="corb"></div><div class="corb"></div>
+  <div class="cta-inner rv sc">
+    <h2>Ready to Choose Your Materials?</h2>
+    <p>Contact our team today to discuss your project requirements and get expert product recommendations.</p>
+    <div class="cta-btns">
+      <a href="quote.html" class="btn-solid">Request a Quote</a>
+      <a href="tel:+14167415140" class="btn-outline">Call (416) 741-5140</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER (unchanged) -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="flogo"><img src="images/logo.jpg" alt="BlueSky"><span class="flogo-name">Blue Sky Siding <span>&amp; Cladding Inc.</span></span></div>
+      <p class="fdesc">Leading provider of premium metal siding and cladding solutions. Quality materials, expert craftsmanship, outstanding results.</p>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Project Gallery</h4>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:.2rem;">
+        <a href="images/gallery-1.jpg" target="_blank" style="display:block;aspect-ratio:1;overflow:hidden;border-radius:6px;">
+          <img src="images/gallery-1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;filter:brightness(.9);" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+        </a>
+        <a href="images/gallery-2.jpg" target="_blank" style="display:block;aspect-ratio:1;overflow:hidden;border-radius:6px;">
+          <img src="images/gallery-2.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;filter:brightness(.9);" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+        </a>
+        <a href="images/gallery-3.jpg" target="_blank" style="display:block;aspect-ratio:1;overflow:hidden;border-radius:6px;">
+          <img src="images/gallery-3.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;filter:brightness(.9);" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+        </a>
+        <a href="images/gallery-4.jpg" target="_blank" style="display:block;aspect-ratio:1;overflow:hidden;border-radius:6px;">
+          <img src="images/gallery-4.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;filter:brightness(.9);" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+        </a>
+        <a href="images/gallery-5.jpg" target="_blank" style="display:block;aspect-ratio:1;overflow:hidden;border-radius:6px;">
+          <img src="images/gallery-5.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;filter:brightness(.9);" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+        </a>
+        <a href="images/gallery-6.jpg" target="_blank" style="display:block;aspect-ratio:1;overflow:hidden;border-radius:6px;">
+          <img src="images/gallery-6.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;filter:brightness(.9);" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+14167415140">(416) 741-5140</a></li>
+        <li><a href="mailto:info@blueskysiding.ca">info@blueskysiding.ca</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="quote.html">Get a Quote</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fcopy">&copy; 2022 BlueSky Siding &amp; Cladding Inc. All rights reserved.</div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var l = document.getElementById('loader');
+    l.classList.add('out');
+    setTimeout(function() { l.style.display = 'none'; }, 700);
+  }, 2100);
+});
+
+// Scroll reveals
+var ro = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e, i) {
+    if (e.isIntersecting) {
+      setTimeout(function() { e.target.classList.add('on'); }, i * 70);
+      ro.unobserve(e.target);
+    }
+  });
+}, { threshold: .1 });
+document.querySelectorAll('.rv').forEach(function(el) { ro.observe(el); });
+
+// Product card stagger
+var po = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.p-card'));
+      var idx = cards.indexOf(entry.target);
+      setTimeout(function() { entry.target.classList.add('on'); }, idx * 90);
+      po.unobserve(entry.target);
+    }
+  });
+}, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.p-card').forEach(function(c) { po.observe(c); });
+
+// Filter tabs
+// Filter tabs — fixed
+var filterBtns = document.querySelectorAll('.filter-btn');
+var allCards = document.querySelectorAll('.p-card');
+
+filterBtns.forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    filterBtns.forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var filter = btn.dataset.filter;
+    var visible = [];
+
+    allCards.forEach(function(card) {
+      if (filter === 'all' || card.dataset.category === filter) {
+        visible.push(card);
+      }
+    });
+
+    allCards.forEach(function(card) {
+      card.style.display = 'none';
+      card.removeAttribute('data-feat');
+    });
+
+    visible.forEach(function(card, i) {
+      card.style.display = '';
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      if (i === 0) card.setAttribute('data-feat', '1');
+      else if (i === 1) card.setAttribute('data-feat', '2');
+      setTimeout(function() {
+        card.style.transition = 'opacity .45s ease, transform .45s ease';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, i * 80 + 30);
+    });
+  });
+});
+
+// Magnetic buttons
+document.querySelectorAll('.btn-solid, .btn-outline, .nav-cta').forEach(function(btn) {
+  btn.addEventListener('mousemove', function(e) {
+    var r = btn.getBoundingClientRect();
+    btn.style.transform = 'translate(' + (e.clientX - (r.left + r.width / 2)) * .28 + 'px,' + (e.clientY - (r.top + r.height / 2)) * .28 + 'px)';
+  });
+  btn.addEventListener('mouseleave', function() { btn.style.transform = ''; });
+});
+
+// Navbar shadow on scroll
+window.addEventListener('scroll', function() {
+  document.querySelector('.navbar').style.boxShadow = window.scrollY >= 40 ? '0 4px 20px rgba(0,0,0,.1)' : '0 1px 20px rgba(0,0,0,.06)';
+});
+</script>
+</body>
+</html>
